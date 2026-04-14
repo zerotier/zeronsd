@@ -76,7 +76,7 @@ fn test_parse_ip_from_cidr() {
 #[test]
 fn test_domain_or_default() {
     use crate::utils::{domain_or_default, DEFAULT_DOMAIN_NAME};
-    use trust_dns_server::client::rr::Name;
+    use hickory_server::proto::rr::Name;
 
     assert_eq!(
         domain_or_default(None).unwrap(),
@@ -85,12 +85,12 @@ fn test_domain_or_default() {
 
     assert_eq!(
         domain_or_default(Some("zerotier")).unwrap(),
-        Name::from_str("zerotier").unwrap()
+        Name::from_str("zerotier.").unwrap()
     );
 
     assert_eq!(
         domain_or_default(Some("zerotier.tld")).unwrap(),
-        Name::from_str("zerotier.tld").unwrap()
+        Name::from_str("zerotier.tld.").unwrap()
     );
 
     for bad in ["bad.", "~", "!", ".", ""] {
@@ -325,7 +325,7 @@ fn test_parse_hosts() {
     use crate::hosts::parse_hosts;
     use std::net::IpAddr;
     use std::str::FromStr;
-    use trust_dns_resolver::Name;
+    use hickory_resolver::Name;
 
     let domain = &Name::from_str("zombocom").unwrap();
 
@@ -386,7 +386,7 @@ fn test_parse_hosts() {
 #[test]
 fn test_parse_hosts_duplicate() {
     use crate::hosts::parse_hosts;
-    use trust_dns_resolver::Name;
+    use hickory_resolver::Name;
 
     let domain = Name::from_str("zombocom").unwrap();
 
