@@ -72,12 +72,18 @@ generate records, as well as update DNS settings.
 
 ![](https://i.imgur.com/WYM2jKl.png)
 
-You will need to stash this in a file for ZeroNSD to read.
+Run the following command in a terminal and paste the Central API token at
+the prompt. The input is hidden. This replaces any existing token in the file.
 
-```
-sudo bash -c "echo ZEROTIER_CENTRAL_TOKEN > /var/lib/zerotier-one/token"
-sudo chown zerotier-one:zerotier-one /var/lib/zerotier-one/token
-sudo chmod 600 /var/lib/zerotier-one/token
+```bash
+sudo bash -c '
+  set -e
+  IFS= read -r -s -p "ZeroTier Central API token: " token
+  echo
+  test -n "$token" || exit 1
+  install -m 600 -o zerotier-one -g zerotier-one /dev/null /var/lib/zerotier-one/token
+  printf "%s\n" "$token" > /var/lib/zerotier-one/token
+'
 ```
 
 ## ZeroTier Systemd Manager
